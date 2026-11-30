@@ -23,7 +23,7 @@ public static class RealtimeClient__patches
 
         if (roomRegistrationInfo.RequiredMods.Count() > 0)
         {
-            enterRoomArgs.RoomOptions.CustomRoomPropertiesForLobby.AddItem("AirframeAPI").ToIl2CppReferenceArray();
+            enterRoomArgs.RoomOptions.CustomRoomPropertiesForLobby = enterRoomArgs.RoomOptions.CustomRoomPropertiesForLobby.AddItem("AirframeAPI").ToIl2CppReferenceArray();
             enterRoomArgs.RoomOptions.CustomRoomProperties.TryAdd("AirframeAPI", roomRegistrationInfo.ToHashtable());
             if (!isPrivateRoom)
                 enterRoomArgs.RoomOptions.CustomRoomProperties["IS_PRIVATE_GAME"] = roomRegistrationInfo.RequiredMods.Count() > 0;

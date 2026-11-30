@@ -39,24 +39,21 @@ public static partial class RegistrationAPI
         {
             if (!modInfo.Tags.HasTag(ModTags.IsRequiredToJoin))
                 continue;
-
             if (enabledOnly)
-            {
                 if (modInfo.Tags.HasTag(ModTags.CanBeDisabled))
                 {
-                    MelonBase melon = _hashToMelon[modInfo.Hash];
-                    if (melon is IDisableable disableable)
-                        if (disableable.Enabled)
-                            mods.Add(modInfo);
+                    if (modInfo.Melon is IDisableable disableableMelon)
+                    {
+                        if (disableableMelon.Enabled is false)
+                            continue;
+                    }
                 }
-                else
-                    mods.Add(modInfo);
-            }
-            else
-                mods.Add(modInfo);
+
+            mods.Add(modInfo);
         }
         return mods;
     }
+
     internal static RoomRegistrationInfo BuildRoomRegistration(bool isPrivate = false)
     {
         return new(GetRequiredToJoinMods(enabledOnly: true), isPrivate);

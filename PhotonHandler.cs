@@ -212,14 +212,23 @@ internal static class PhotonHandler
 
         void HideRoom(PhotonControllerRoomData roomData, int roomIndex, string Reason = "Unspecified")
         {
+            Logger.Msg($"HideRoom {roomData}");
             roomData.isPrivate = true;
-            roomData.isOpen = false;
+            controller.availableRooms[roomIndex] = roomData;
+        }
 
+        void ShowRoom(PhotonControllerRoomData roomData, int roomIndex, string Reason = "Unspecified")
+        {
+            Logger.Msg($"ShowRoom {roomData}");
+            roomData.isPrivate = false;
             controller.availableRooms[roomIndex] = roomData;
         }
 
 
-        UETest = (controller.availableRooms, rooms);
+#if DEBUG
+        if (UETest == null)
+#endif
+            UETest = (controller.availableRooms, rooms);
         foreach (var kvp in rooms)
         {
             string roomName = kvp.Key.ToString();
@@ -239,8 +248,17 @@ internal static class PhotonHandler
                 }
 
                 if (lobbyProps.TryGetValue("AirframeAPI", out var apiTableValue))
-                    if (apiTableValue is PhotonHashtable apiTable)
+                {
+                    PhotonHashtable? apiTable = apiTableValue.TryCast<PhotonHashtable>();
+                    if (apiTable != null)
+                    {
                         if (RoomRegistrationInfo.TryParseFromHashtable(apiTable, out var roomRegistrationInfo))
+                        {
+
+                            bool shouldSee = true;
+                            if (roomRegistrationInfo.IsActuallyPrivate)
+                                shouldSee = false;
+
                             foreach (RegistrationInfo remoteMod in roomRegistrationInfo.RequiredMods)
                             {
                                 RegistrationInfo? localMod = RegistrationAPI.RegisteredMods.FirstOrDefault(
@@ -252,16 +270,26 @@ internal static class PhotonHandler
                                     if (!localMod.CheckCompatibility(remoteMod))
                                     {
                                         // hide if mod incompatible
-                                        HideRoom(roomData, roomIndex);
-                                        continue;
+                                        shouldSee = false;
+                                        HideRoom(roomData, roomIndex, "Incompatible mod versions");
                                     }
                                 }
                                 else // hide if we dont have the mod installed
                                 {
-                                    HideRoom(roomData, roomIndex);
-                                    continue;
+                                    shouldSee = false;
+                                    HideRoom(roomData, roomIndex, "Mod not installed");
                                 }
                             }
+
+                            if (shouldSee)
+                                ShowRoom(roomData, roomIndex);
+                            else
+                                HideRoom(roomData, roomIndex);
+
+                        }
+                    }
+                }
+
             }
         }
     }

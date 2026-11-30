@@ -85,7 +85,6 @@ public record RoomRegistrationInfo
             if (requiredMods != null)
             {
 
-                AirframeAPI_Core.Logger.Msg("iterating room list");
                 requiredToConnectMods.EnsureCapacity(requiredMods.Length);
                 foreach (PhotonHashtable modInfoTable in requiredMods)
                 {

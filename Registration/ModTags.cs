@@ -8,7 +8,7 @@ public enum ModTags : UInt32
     ///<remarks>Being tagged with Unspecified triggers the fail safe</remarks
     Unspecified = 0,
 
-    ///<summary>Mods tagged with this should be mods that are required in order to join rooms with them installed</summary>
+    ///<summary>Rooms with mods tagged with this will be hidden from players without it installed</summary>
     ///<remarks>Any mod that could cause a desync by altering game mechanics should be tagged with this</remarks>
     IsRequiredToJoin = 1 << 0,
 

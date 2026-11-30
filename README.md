@@ -16,13 +16,15 @@ This section contains must know info every mod developer should know about, I st
 ## Using AirframeAPI
 
 Referencing AirframeAPI is essentially the same process for referencing the vanilla dependencies.
-My preferred way of dependency management is the following
+My preferred way of dependency management is something like this, in my csproj.
 
 ```xml
   <ItemGroup>
-    <Reference Include="$(ProjectDir)/.ref/*.dll" Private="false" />
+    <Reference Include="$(ProjectDir)/.lib/*.dll" Private="false" />
   </ItemGroup>
 ```
+
+And then I just create a folder called .lib, and stuff any libraries I might need
 
 ## Registration
 
