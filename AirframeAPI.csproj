@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="BepInEx.AssemblyPublicizer.MSBuild" Version="0.4.2" PrivateAssets="all" />
+    <PackageReference Include="LavaGang.MelonLoader" Version="0.7.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="$(ProjectDir)/.ref/*.dll" Private="false" />
+    <Publicize Include="Menu.dll" />
+  </ItemGroup>
+
+
+</Project>
