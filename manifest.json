@@ -1,0 +1,7 @@
+{
+  "name": "AirframeAPI",
+  "version_number": "1.0.0",
+  "description": "Barebones modding api, and desync prevention system",
+  "website_url": "https://github.com/blankochan/AirframeAPI",
+  "dependencies": ["LavaGang-MelonLoader-0.7.3"]
+}
