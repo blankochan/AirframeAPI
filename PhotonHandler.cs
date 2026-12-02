@@ -193,7 +193,6 @@ internal static class PhotonHandler
     // TODO: parsing rooms is super slow, need to optimize ASAP 
     {
 
-        AirframeAPI_Core.Logger.Msg("asked to parse");
         bool findRoomByPredicate(Predicate<PhotonControllerRoomData> predicate, out PhotonControllerRoomData roomData, out int roomIndex)
         {
             for (int i = 0; i < controller.availableRooms.Count; i++)
@@ -212,14 +211,12 @@ internal static class PhotonHandler
 
         void HideRoom(PhotonControllerRoomData roomData, int roomIndex, string Reason = "Unspecified")
         {
-            Logger.Msg($"HideRoom {roomData}");
             roomData.isPrivate = true;
             controller.availableRooms[roomIndex] = roomData;
         }
 
         void ShowRoom(PhotonControllerRoomData roomData, int roomIndex, string Reason = "Unspecified")
         {
-            Logger.Msg($"ShowRoom {roomData}");
             roomData.isPrivate = false;
             controller.availableRooms[roomIndex] = roomData;
         }
@@ -227,8 +224,8 @@ internal static class PhotonHandler
 
 #if DEBUG
         if (UETest == null)
-#endif
             UETest = (controller.availableRooms, rooms);
+#endif
         foreach (var kvp in rooms)
         {
             string roomName = kvp.Key.ToString();
@@ -236,7 +233,6 @@ internal static class PhotonHandler
 
             if (findRoomByPredicate(room => room.name == roomName, out var roomData, out var roomIndex))
             {
-                AirframeAPI_Core.Logger.Msg("found roomData");
                 if (RegistrationAPI.RegisteredMods.Any(modInfo => !modInfo.Tags.HasTag(ModTags.CanJoinVanilla)))
                 {
                     // if we arent vanilla compatible, hide all vanilla rooms
